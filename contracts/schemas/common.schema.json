@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agriguardian.local/contracts/common.schema.json",
+  "title": "AgriGuardian Common Definitions",
+  "$defs": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "source": { "type": "string", "enum": ["simulated", "hardware"] },
+    "robot_mode": { "type": "string", "enum": ["IDLE", "MANUAL", "AUTO", "ESTOPPED", "FAULT"] },
+    "command_lifecycle": {
+      "type": "string",
+      "enum": ["PENDING", "ACCEPTED", "COMPLETED", "REJECTED", "FAILED", "TIMED_OUT"]
+    },
+    "command_type": {
+      "type": "string",
+      "enum": [
+        "SESSION_OPEN",
+        "HEARTBEAT",
+        "STOP_MOTION",
+        "SET_MODE",
+        "DRIVE_SET",
+        "SPRAY_SET",
+        "WEEDER_SET",
+        "CLEARANCE_SET",
+        "CLEARANCE_AUTO_SET",
+        "ESTOP_RESET",
+        "CALIBRATE_RUN",
+        "CONFIG_UPDATE"
+      ]
+    }
+  }
+}

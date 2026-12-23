@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agriguardian.local/contracts/cmd.schema.json",
+  "title": "AgriGuardian Command Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "command_id",
+    "session_id",
+    "sequence",
+    "type",
+    "params",
+    "ttl_ms",
+    "robot_uptime_ms",
+    "source"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "command_id": { "type": "string", "minLength": 1 },
+    "session_id": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "type": {
+      "type": "string",
+      "enum": [
+        "SESSION_OPEN",
+        "HEARTBEAT",
+        "STOP_MOTION",
+        "SET_MODE",
+        "DRIVE_SET",
+        "SPRAY_SET",
+        "WEEDER_SET",
+        "CLEARANCE_SET",
+        "CLEARANCE_AUTO_SET",
+        "ESTOP_RESET",
+        "CALIBRATE_RUN",
+        "CONFIG_UPDATE"
+      ]
+    },
+    "params": { "type": "object" },
+    "ttl_ms": { "type": "integer", "minimum": 100, "maximum": 15000 },
+    "robot_uptime_ms": { "type": "integer", "minimum": 0 },
+    "source": { "type": "string", "enum": ["simulated", "hardware"] }
+  }
+}

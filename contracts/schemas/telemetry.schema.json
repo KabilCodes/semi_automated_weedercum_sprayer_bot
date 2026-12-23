@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agriguardian.local/contracts/telemetry.schema.json",
+  "title": "AgriGuardian Telemetry Message",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "robot_id",
+    "source",
+    "boot_id",
+    "robot_uptime_ms",
+    "timestamp_utc",
+    "robot_mode",
+    "estop_latched",
+    "speed_mps",
+    "clearance_mm",
+    "actuators_mm",
+    "battery_v",
+    "battery_pct",
+    "battery_pct_is_estimated",
+    "battery_charging",
+    "pump_commanded",
+    "weeder_commanded"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "robot_id": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "enum": ["simulated", "hardware"] },
+    "boot_id": { "type": "string" },
+    "robot_uptime_ms": { "type": "integer", "minimum": 0 },
+    "timestamp_utc": { "type": "string" },
+    "robot_mode": { "type": "string", "enum": ["IDLE", "MANUAL", "AUTO", "ESTOPPED", "FAULT"] },
+    "estop_latched": { "type": "boolean" },
+    "speed_mps": { "type": "number" },
+    "angular_rps": { "type": "number" },
+    "clearance_mm": { "type": "number", "minimum": 250, "maximum": 500 },
+    "target_clearance_mm": { "type": "number" },
+    "clearance_moving": { "type": "boolean" },
+    "clearance_auto_terrain": { "type": "boolean" },
+    "actuators_mm": {
+      "type": "object",
+      "required": ["fl", "fr", "rl", "rr"],
+      "properties": {
+        "fl": { "type": "number" },
+        "fr": { "type": "number" },
+        "rl": { "type": "number" },
+        "rr": { "type": "number" }
+      }
+    },
+    "actuator_faults": {
+      "type": "object",
+      "properties": {
+        "fl": { "type": ["string", "null"] },
+        "fr": { "type": ["string", "null"] },
+        "rl": { "type": ["string", "null"] },
+        "rr": { "type": ["string", "null"] }
+      }
+    },
+    "battery_v": { "type": ["number", "null"] },
+    "battery_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "battery_pct_is_estimated": { "type": "boolean" },
+    "battery_pct_method": { "type": ["string", "null"] },
+    "battery_charging": { "type": ["boolean", "null"] },
+    "solar_w": { "type": ["number", "null"] },
+    "battery_health_pct": { "type": ["number", "null"] },
+    "est_runtime_min": { "type": ["number", "null"] },
+    "tank_liters": { "type": ["number", "null"] },
+    "tank_capacity_liters": { "type": "number" },
+    "tank_pct": { "type": ["number", "null"] },
+    "pump_commanded": { "type": "boolean" },
+    "pump_sensed": { "type": ["boolean", "null"] },
+    "spray_mode": { "type": "string", "enum": ["manual", "auto"] },
+    "spray_pwm_pct": { "type": ["number", "null"] },
+    "spray_run_elapsed_s": { "type": "number" },
+    "weeder_commanded": { "type": "boolean" },
+    "weeder_mode": { "type": "string", "enum": ["manual", "auto"] },
+    "weeder_current_a": { "type": ["number", "null"] },
+    "tilt_roll_deg": { "type": ["number", "null"] },
+    "tilt_pitch_deg": { "type": ["number", "null"] },
+    "obstacles_cm": {
+      "type": "object",
+      "properties": {
+        "front": { "type": ["number", "null"] },
+        "rear": { "type": ["number", "null"] },
+        "left": { "type": ["number", "null"] },
+        "right": { "type": ["number", "null"] }
+      }
+    },
+    "sensor_health": { "type": "object" },
+    "active_faults": { "type": "array", "items": { "type": "string" } },
+    "gps": { "type": ["object", "null"] },
+    "rc_override": { "type": "boolean" },
+    "person_detected": { "type": "boolean" }
+  }
+}

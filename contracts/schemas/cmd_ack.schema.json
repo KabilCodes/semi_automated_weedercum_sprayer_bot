@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agriguardian.local/contracts/cmd_ack.schema.json",
+  "title": "AgriGuardian Command Ack",
+  "type": "object",
+  "required": ["schema_version", "command_id", "session_id", "sequence", "lifecycle", "robot_uptime_ms", "source"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "command_id": { "type": "string" },
+    "session_id": { "type": "string" },
+    "sequence": { "type": "integer" },
+    "lifecycle": { "type": "string", "enum": ["ACCEPTED", "COMPLETED", "REJECTED", "FAILED"] },
+    "reason": { "type": ["string", "null"] },
+    "robot_uptime_ms": { "type": "integer" },
+    "source": { "type": "string", "enum": ["simulated", "hardware"] }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agriguardian.local/contracts/estop_state.schema.json",
+  "title": "AgriGuardian Authoritative E-Stop State",
+  "type": "object",
+  "required": ["schema_version", "robot_id", "latched", "trigger_source", "physical_button_pressed", "active_faults", "robot_uptime_ms", "source"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "robot_id": { "type": "string" },
+    "latched": { "type": "boolean" },
+    "trigger_source": { "type": ["string", "null"], "enum": ["physical", "software", "fault", null] },
+    "physical_button_pressed": { "type": "boolean" },
+    "active_faults": { "type": "array", "items": { "type": "string" } },
+    "robot_uptime_ms": { "type": "integer" },
+    "source": { "type": "string", "enum": ["simulated", "hardware"] }
+  }
+}
